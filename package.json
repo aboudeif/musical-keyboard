@@ -1,6 +1,6 @@
 {
   "name": "musical-keyboard-soundfont-arranger",
-  "private": true,
+  "private": false,
   "version": "2.0.0",
   "type": "module",
   "scripts": {
