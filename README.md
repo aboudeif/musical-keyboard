@@ -1,6 +1,6 @@
 # Musical Keyboard — SoundFont Arranger
 
-Play any text you give it — compose musical notes with an ordinary keyboard and play them. That is the idea behind Musical Keyboard: type letters, and they become notes you can hear and see as written music.
+An open-source web app. Play any text you give it — compose musical notes with an ordinary keyboard and play them. That is the idea behind Musical Keyboard: type letters, and they become notes you can hear and see as written music.
 
 This rebuild uses SpessaSynth (`spessasynth_lib`) and the supplied GeneralUser GS v2.0.3 SF2 bank. The 30 arranger keys each load a separate four-track MIDI arrangement: percussion, bass, chord accompaniment, and lead melody. MIDI patterns include different rhythmic vocabularies, syncopations, instrument programs and phrase variations.
 
