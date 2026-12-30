@@ -7,7 +7,7 @@ registerProfile(westernProfile);
 const activeProfile = getProfile("western");
 const $=id=>document.getElementById(id),status=$("status"),enable=$("enable"),styleRoot=$("styles"),playing=$("playing"),volume=$("volume"),octave=$("octave"),tempo=$("tempo"),tempoText=$("tempoText"),leadInstrument=$("leadInstrument"),keysRoot=$("keys"),textInput=$("textInput"),delayInput=$("delay"),delayText=$("delayText");
 const styles = activeProfile.rhythms.flat();
-const audio = new AudioEngine({ soundFontUrl: "/soundfonts/GeneralUser-GS.sf2", workletUrl: "/spessasynth_processor.min.js", getGain: () => Number(volume.value) });
+const audio = new AudioEngine({ soundFontUrl: "soundfonts/GeneralUser-GS.sf2", workletUrl: "spessasynth_processor.min.js", getGain: () => Number(volume.value) });
 let loaded=false,activeStyle=-1;
 const LEAD_CHANNEL=activeProfile.leadChannel;
 const activeKeys=new Map(),letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ",noteNames=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"],black=new Set([1,3,6,8,10]);

@@ -1,0 +1,96 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: "--target aarch64-apple-darwin"
+          - platform: macos-latest
+            args: "--target x86_64-apple-darwin"
+          - platform: ubuntu-22.04
+            args: ""
+          - platform: windows-latest
+            args: ""
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install frontend dependencies and Tauri CLI
+        run: |
+          npm ci
+          npm install --no-save @tauri-apps/cli@^2
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build and upload release assets
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: "Musical Keyboard ${{ github.ref_name }}"
+          releaseBody: |
+            Musical Keyboard ${{ github.ref_name }} — a real desktop app. Type on an ordinary keyboard and hear it played as music, with a written score preview, 30 four-track accompaniment styles and an Arabic RTL interface. Everything runs locally on your device — no account, no uploads, no tracking. The ~32 MB GeneralUser GS SoundFont bank is bundled inside the app.
+
+            **Download (Windows):** `Musical.Keyboard_2.1.0_x64-setup.exe` below — a single installer (an `.msi` is attached too). macOS disk images (.dmg, Apple Silicon and Intel) and Linux packages (.deb/.rpm/.AppImage) are attached as well, with a `SHA256SUMS` file — compare your download's hash before installing.
+
+            **Licenses:** code MIT; SpessaSynth Apache-2.0; GeneralUser GS SoundFont under its own separate license (not MIT), which allows use in software projects and notes some sample provenance uncertainty. Full notices ship inside the installers under `legal/`.
+
+            **Known limits**
+            - Installers are unsigned, so Windows SmartScreen / Defender and macOS Gatekeeper may warn on first launch. Do not disable Defender; verify the SHA256 hash instead.
+            - Audio playback and tempo accuracy still need a by-ear check on a real device.
+          releaseDraft: false
+          prerelease: false
+          args: ${{ matrix.args }}
+
+  checksums:
+    name: SHA256SUMS
+    needs: release
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - name: Download release assets and upload checksums
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir assets && cd assets
+          gh release download "${{ github.ref_name }}" --repo "${{ github.repository }}"
+          sha256sum * > SHA256SUMS
+          gh release upload "${{ github.ref_name }}" SHA256SUMS --repo "${{ github.repository }}" --clobber

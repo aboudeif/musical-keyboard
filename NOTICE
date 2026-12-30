@@ -1,0 +1,11 @@
+Musical Keyboard
+Copyright (c) 2026 Abdallah Aboudeif
+Code in this repository: MIT License (see LICENSE).
+
+Third-party components bundled in desktop builds:
+- SpessaSynth (spessasynth_lib, spessasynth_core): Apache License 2.0.
+  https://github.com/spessasus/SpessaSynth
+- GeneralUser GS v2.0.3 SoundFont bank: under its own separate license,
+  not covered by the MIT license for the code. See SOUNDFONT-LICENSE.txt.
+  The license allows use in software projects and notes some sample
+  provenance uncertainty.

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Musical Keyboard",
+  "version": "2.1.0",
+  "identifier": "com.aboudeif.musical-keyboard",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://127.0.0.1:5173",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Musical Keyboard",
+        "width": 1280,
+        "height": 900,
+        "minWidth": 760,
+        "minHeight": 560
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "publisher": "Abdullah (aboudeif)",
+    "copyright": "Copyright (c) 2026 Abdallah Aboudeif. Code MIT; GeneralUser GS SoundFont under its own license (see legal/SOUNDFONT-LICENSE.txt).",
+    "category": "Music",
+    "shortDescription": "Type text, hear it as music",
+    "longDescription": "Musical Keyboard turns typing on an ordinary keyboard into audible, written music, with 30 four-track accompaniment styles and an Arabic RTL interface. Everything runs locally on your device — no account, no uploads, no tracking.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../LICENSE": "legal/LICENSE",
+      "../SOUNDFONT-LICENSE.txt": "legal/SOUNDFONT-LICENSE.txt",
+      "../NOTICE": "legal/NOTICE"
+    }
+  }
+}

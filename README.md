@@ -1,6 +1,6 @@
 # Musical Keyboard — SoundFont Arranger
 
-An open-source web app. Play any text you give it — compose musical notes with an ordinary keyboard and play them. That is the idea behind Musical Keyboard: type letters, and they become notes you can hear and see as written music.
+An open-source desktop app (also runnable as a web app). Play any text you give it — compose musical notes with an ordinary keyboard and play them. That is the idea behind Musical Keyboard: type letters, and they become notes you can hear and see as written music.
 
 This rebuild uses SpessaSynth (`spessasynth_lib`) and the supplied GeneralUser GS v2.0.3 SF2 bank. The 30 arranger keys each load a separate four-track MIDI arrangement: percussion, bass, chord accompaniment, and lead melody. MIDI patterns include different rhythmic vocabularies, syncopations, instrument programs and phrase variations.
 
@@ -20,7 +20,16 @@ This rebuild uses SpessaSynth (`spessasynth_lib`) and the supplied GeneralUser G
 - Text writer: letters play notes, a space makes a rest, `-` lengthens a note, `.` adds extension, and `|` splits bars.
 - Arabic RTL interface.
 
-## First-time setup
+## Desktop download
+
+Download the single installer for your system from the
+[latest release](https://github.com/aboudeif/musical-keyboard/releases/latest):
+Windows `.exe` (or `.msi`), macOS `.dmg`, Linux `.deb`/`.rpm`/`.AppImage`,
+with a `SHA256SUMS` file. Installers are unsigned, so Windows SmartScreen
+and macOS Gatekeeper warn on first launch. Everything runs locally; the
+~32 MB SoundFont bank is bundled inside the app.
+
+## First-time setup (from source)
 
 Requires Node.js 20+ and internet for the one-time dependency installation.
 

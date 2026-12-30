@@ -1,0 +1,17 @@
+[package]
+name = "musical-keyboard"
+version = "2.1.0"
+edition = "2021"
+license = "MIT"
+description = "Musical Keyboard — type text and hear it played as music, with 30 accompaniment styles. Local-first, no account, no uploads."
+authors = ["Abdallah Aboudeif"]
+
+[lib]
+name = "musical_keyboard_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
